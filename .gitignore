@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv/
+
+# Artifacts and indexes (regenerate via spreadsheet-engine + rebuild-index)
+out/
+!spreadsheet_agent/tests/fixtures/
+tests/fixtures/out/
+**/.chroma/
+**/.sheet_catalog.json
+out/.index/
+
+.env
+
+.idea/
+.vscode/
+.DS_Store

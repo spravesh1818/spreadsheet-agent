@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout excel-parser (sibling public repo)
+        env:
+          EXCEL_PARSER_REPO: ${{ vars.EXCEL_PARSER_REPO }}
+        run: |
+          REPO="${EXCEL_PARSER_REPO:-https://github.com/${{ github.repository_owner }}/excel-parser.git}"
+          git clone --depth 1 "$REPO" ../excel-parser || echo "excel-parser clone skipped"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+      - name: Install dependencies
+        run: |
+          if [ -d ../excel-parser ]; then
+            uv sync --extra dev
+          else
+            # Fallback when only agent repo is checked out (requires PyPI publish)
+            sed '/^\[tool\.uv\.sources\]/,$d' pyproject.toml > pyproject.ci.toml
+            mv pyproject.ci.toml pyproject.toml
+            uv sync --extra dev
+            uv pip install "excel-parser>=0.1.0" || true
+          fi
+      - name: Compile fixture artifacts
+        run: |
+          if [ -f spreadsheet_agent/tests/fixtures/input_1.xlsx ]; then
+            uv run spreadsheet-engine compile spreadsheet_agent/tests/fixtures/input_1.xlsx --out ./out --all-sheets
+          fi
+      - name: Test
+        run: uv run pytest spreadsheet_agent/tests -q

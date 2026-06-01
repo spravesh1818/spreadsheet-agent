@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "spreadsheet_agent": "./spreadsheet_agent/app/graph/studio_graph.py:make_graph"
+  },
+  "env": ".env"
+}
