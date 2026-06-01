@@ -4,14 +4,16 @@ Natural-language Q&A over compiled spreadsheet artifacts using **LangGraph**, **
 
 ## Prerequisites
 
-1. Compile a workbook:
+1. Install [excel-parser](https://github.com/your-org/excel-parser) (included via `uv sync` in the parent repo).
+
+2. Compile a workbook:
 
 ```bash
-uv run python -m spreadsheet_engine.app.main compile input_1.xlsx \
-  --sheet Dashboard --out ./out --all-sheets
+uv run spreadsheet-engine compile spreadsheet_agent/tests/fixtures/input_1.xlsx \
+  --out ./out --all-sheets
 ```
 
-2. Copy `.env.example` to `.env` and configure keys (see [Configuration](#configuration)).
+3. Copy `.env.example` to `.env` in the repo root and configure keys (see [Configuration](#configuration)).
 
 ## Configuration
 
@@ -38,17 +40,13 @@ uv run python -m spreadsheet_engine.app.main compile input_1.xlsx \
 
 ```bash
 # Build Chroma vector index (persisted under out/.chroma/)
-uv run python -m spreadsheet_agent.app.main --artifacts ./out rebuild-index
+uv run spreadsheet-agent --artifacts ./out rebuild-index
 
-# Single question (--artifacts before or after subcommand)
-uv run python -m spreadsheet_agent.app.main --artifacts ./out ask \
-  "How many tables are on the Dashboard?"
-
-uv run python -m spreadsheet_agent.app.main ask --artifacts ./out \
-  "Where is the daily timeline?" --sheet Dashboard
+# Single question
+uv run spreadsheet-agent --artifacts ./out ask "How many tables are on the Dashboard?"
 
 # Interactive REPL
-uv run python -m spreadsheet_agent.app.main --artifacts ./out chat
+uv run spreadsheet-agent --artifacts ./out chat
 ```
 
 ## LangGraph Studio and LangSmith
