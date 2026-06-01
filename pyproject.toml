@@ -1,11 +1,11 @@
 [project]
 name = "spreadsheet-agent"
 version = "0.1.0"
-description = "LangGraph agent for natural-language Q&A over excel-parser artifacts"
+description = "LangGraph agent for natural-language Q&A over spreadsheet-engine artifacts"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "excel-parser>=0.1.0,<0.2",
+    "spreadsheet-engine>=0.1.0,<0.2",
     "langchain-core>=0.3.0",
     "langchain-openai>=0.3.0",
     "langgraph>=0.3.0",
@@ -35,7 +35,7 @@ dev = [
 spreadsheet-agent = "spreadsheet_agent.app.main:main"
 
 [tool.uv.sources]
-excel-parser = { path = "../excel-parser", editable = true }
+spreadsheet-engine = { path = "../spreadsheet-engine", editable = true }
 
 [tool.pytest.ini_options]
 testpaths = ["spreadsheet_agent/tests"]

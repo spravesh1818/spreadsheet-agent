@@ -11,25 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout excel-parser (sibling public repo)
+      - name: Checkout spreadsheet-engine (sibling public repo)
         env:
-          EXCEL_PARSER_REPO: ${{ vars.EXCEL_PARSER_REPO }}
+          SPREADSHEET_ENGINE_REPO: ${{ vars.SPREADSHEET_ENGINE_REPO }}
         run: |
-          REPO="${EXCEL_PARSER_REPO:-https://github.com/${{ github.repository_owner }}/excel-parser.git}"
-          git clone --depth 1 "$REPO" ../excel-parser || echo "excel-parser clone skipped"
+          REPO="${SPREADSHEET_ENGINE_REPO:-https://github.com/${{ github.repository_owner }}/spreadsheet-engine.git}"
+          git clone --depth 1 "$REPO" ../spreadsheet-engine || echo "spreadsheet-engine clone skipped"
       - uses: astral-sh/setup-uv@v5
         with:
           version: "latest"
       - name: Install dependencies
         run: |
-          if [ -d ../excel-parser ]; then
+          if [ -d ../spreadsheet-engine ]; then
             uv sync --extra dev
           else
-            # Fallback when only agent repo is checked out (requires PyPI publish)
             sed '/^\[tool\.uv\.sources\]/,$d' pyproject.toml > pyproject.ci.toml
             mv pyproject.ci.toml pyproject.toml
             uv sync --extra dev
-            uv pip install "excel-parser>=0.1.0" || true
+            uv pip install "spreadsheet-engine>=0.1.0" || true
           fi
       - name: Compile fixture artifacts
         run: |

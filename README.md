@@ -1,14 +1,14 @@
 # spreadsheet-agent
 
-Private LangGraph agent for natural-language Q&A over workbooks compiled by **[excel-parser](../excel-parser)** (`spreadsheet_engine`).
+LangGraph agent for natural-language Q&A over workbooks compiled by **[spreadsheet-engine](../spreadsheet-engine)** (`spreadsheet_engine`).
 
 ## Prerequisites
 
-1. Install **excel-parser** (sibling repo or PyPI):
+1. Install **spreadsheet-engine** (sibling repo or PyPI):
 
 ```bash
 # Local development (default in pyproject via uv path source)
-cd ../excel-parser && uv sync --extra dev
+cd ../spreadsheet-engine && uv sync --extra dev
 
 cd ../spreadsheet-agent
 uv sync --extra dev
@@ -20,8 +20,6 @@ uv sync --extra dev
 uv run spreadsheet-engine compile spreadsheet_agent/tests/fixtures/input_1.xlsx \
   --out ./out --all-sheets
 ```
-
-Or use any path: `spreadsheet-engine compile /path/to/workbook.xlsx --out ./out`
 
 3. Copy `.env.example` to `.env` and configure keys.
 
@@ -64,12 +62,10 @@ uv run uvicorn spreadsheet_agent.app.api.server:app --reload --port 8000
 ## Tests
 
 ```bash
-# Build artifacts from fixture workbook (CI does this automatically)
 make artifacts
-
 uv run pytest spreadsheet_agent/tests -q
 ```
 
 ## Related
 
-- **[excel-parser](../excel-parser)** — public compiler package (`pip install excel-parser`)
+- **[spreadsheet-engine](../spreadsheet-engine)** — public compiler (`pip install spreadsheet-engine`)

@@ -4,7 +4,7 @@ Natural-language Q&A over compiled spreadsheet artifacts using **LangGraph**, **
 
 ## Prerequisites
 
-1. Install [excel-parser](https://github.com/your-org/excel-parser) (included via `uv sync` in the parent repo).
+1. Install [spreadsheet-engine](https://github.com/your-org/spreadsheet-engine) (included via `uv sync` in the parent repo).
 
 2. Compile a workbook:
 
@@ -32,7 +32,7 @@ uv run spreadsheet-engine compile spreadsheet_agent/tests/fixtures/input_1.xlsx 
 | `ARTIFACTS_DIR` | Default `./out` for API |
 | `LANGSMITH_TRACING` | `true` to send traces to LangSmith |
 | `LANGSMITH_API_KEY` | LangSmith API key |
-| `LANGSMITH_PROJECT` | Trace project name (default `excel-parser-agent`) |
+| `LANGSMITH_PROJECT` | Trace project name (default `spreadsheet-agent`) |
 
 **Compare Claude vs GPT:** set `LLM_PROVIDER=bedrock` and Claude model ids, or `LLM_PROVIDER=openai` with GPT ids. Rebuild the Chroma index after changing `EMBEDDING_PROVIDER` / `EMBEDDING_MODEL`.
 

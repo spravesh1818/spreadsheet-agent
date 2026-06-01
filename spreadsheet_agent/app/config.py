@@ -49,7 +49,7 @@ LANGSMITH_API_KEY = os.environ.get("LANGSMITH_API_KEY") or os.environ.get(
     "LANGCHAIN_API_KEY", ""
 )
 LANGSMITH_PROJECT = os.environ.get(
-    "LANGSMITH_PROJECT", os.environ.get("LANGCHAIN_PROJECT", "excel-parser-agent")
+    "LANGSMITH_PROJECT", os.environ.get("LANGCHAIN_PROJECT", "spreadsheet-agent")
 )
 
 
